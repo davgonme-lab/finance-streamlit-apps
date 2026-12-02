@@ -1,0 +1,7 @@
+matplotlib==3.10.8
+numpy==2.5.4
+pandas==3.0.6
+plotly==7.1.0
+python-dateutil==2.9.0.post0
+reportlab==5.0.1
+streamlit==1.66.0

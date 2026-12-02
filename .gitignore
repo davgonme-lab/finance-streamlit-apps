@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.env
+.streamlit/secrets.toml
+.DS_Store
+_to_delete/
+.venv/
+*.xlsx
