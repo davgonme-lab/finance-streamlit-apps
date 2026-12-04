@@ -1,0 +1,228 @@
+{
+ "valuation_date": "2026-11-09",
+ "grid": [
+  0.25,
+  0.5,
+  1.0,
+  2.0,
+  3.0,
+  5.0,
+  7.0,
+  10.0,
+  15.0,
+  20.0,
+  30.0
+ ],
+ "key_rates": [
+  2,
+  5,
+  10,
+  30
+ ],
+ "curves": {
+  "USD": [
+   4.215265,
+   4.215265,
+   4.334015,
+   4.514041,
+   4.532821,
+   4.626111,
+   4.723254,
+   4.859127,
+   5.11589,
+   5.414137,
+   5.291709
+  ],
+  "EUR": [
+   2.611734,
+   2.722501,
+   2.853282,
+   2.939126,
+   2.95817,
+   3.012563,
+   3.110585,
+   3.271958,
+   3.474182,
+   3.575283,
+   3.571298
+  ],
+  "GBP": [
+   4.21704,
+   4.21704,
+   4.425186,
+   4.677534,
+   4.774145,
+   4.896066,
+   5.039167,
+   5.276725,
+   5.598135,
+   5.756417,
+   5.723281
+  ],
+  "JPY": [
+   1.588674,
+   1.588674,
+   1.588674,
+   1.771969,
+   1.865404,
+   2.114237,
+   2.308743,
+   2.767782,
+   3.430921,
+   3.831249,
+   4.216227
+  ],
+  "SEK": [
+   2.574572,
+   2.574572,
+   2.574572,
+   2.574572,
+   2.624929,
+   2.726886,
+   2.807175,
+   2.931488,
+   2.924729,
+   2.921349,
+   2.917969
+  ]
+ },
+ "fx_usd_per_unit": {
+  "USD": 1.0,
+  "EUR": 1.1154,
+  "GBP": 1.3371,
+  "JPY": 0.006319914049168931,
+  "SEK": 0.1012442923530186
+ },
+ "mortgage_rate": 7.18,
+ "mortgage_beta": 0.8351349395003306,
+ "bonds": [
+  {
+   "id": "UST 2Y",
+   "ccy": "USD",
+   "kind": "fixed",
+   "coupon": 4.5,
+   "maturity": 2.0,
+   "freq": 2,
+   "notional": 15,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "UST 10Y",
+   "ccy": "USD",
+   "kind": "fixed",
+   "coupon": 4.75,
+   "maturity": 10.0,
+   "freq": 2,
+   "notional": 15,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "UST 30Y",
+   "ccy": "USD",
+   "kind": "fixed",
+   "coupon": 5.25,
+   "maturity": 30.0,
+   "freq": 2,
+   "notional": 5,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "SOFR FRN 3Y (SOFR + 20 bp)",
+   "ccy": "USD",
+   "kind": "frn",
+   "margin": 0.2,
+   "maturity": 3.0,
+   "freq": 4,
+   "notional": 10,
+   "fixed_rate": 4.21526512038326,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "Bund 2.50% 2035",
+   "ccy": "EUR",
+   "kind": "fixed",
+   "coupon": 2.5,
+   "maturity": 8.268309377138946,
+   "freq": 1,
+   "notional": 9,
+   "isin": "DE000BU2Z049",
+   "spread_bp": -3.677563369605154
+  },
+  {
+   "id": "Green Bund 2.30% 2033",
+   "ccy": "EUR",
+   "kind": "fixed",
+   "coupon": 2.3,
+   "maturity": 6.269678302532512,
+   "freq": 1,
+   "notional": 7,
+   "isin": "DE000BU3Z005",
+   "spread_bp": -1.1127371302526408
+  },
+  {
+   "id": "\u20acSTR FRN 4Y (\u20acSTR + 25 bp)",
+   "ccy": "EUR",
+   "kind": "frn",
+   "margin": 0.25,
+   "maturity": 4.0,
+   "freq": 4,
+   "notional": 7,
+   "fixed_rate": 2.6117339061,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "UK Gilt 10Y",
+   "ccy": "GBP",
+   "kind": "fixed",
+   "coupon": 5.25,
+   "maturity": 10.0,
+   "freq": 2,
+   "notional": 7.5,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "JGB 10Y",
+   "ccy": "JPY",
+   "kind": "fixed",
+   "coupon": 2.75,
+   "maturity": 10.0,
+   "freq": 2,
+   "notional": 1200,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "Swedish Government Bond 10Y",
+   "ccy": "SEK",
+   "kind": "fixed",
+   "coupon": 3.0,
+   "maturity": 10.0,
+   "freq": 1,
+   "notional": 50,
+   "spread_bp": 0.0
+  },
+  {
+   "id": "Mortgage Pfandbrief 5Y",
+   "ccy": "EUR",
+   "kind": "fixed",
+   "coupon": 3.5,
+   "maturity": 5.0,
+   "freq": 1,
+   "notional": 7,
+   "spread_bp": 22.604849750071104
+  },
+  {
+   "id": "Agency MBS 30Y 5.5%",
+   "ccy": "USD",
+   "kind": "mbs",
+   "coupon": 5.5,
+   "note_rate": 6.25,
+   "wam": 28.0,
+   "maturity": 28.0,
+   "freq": 12,
+   "notional": 10,
+   "oas_bp": 50,
+   "spread_bp": 50
+  }
+ ],
+ "sources": "FRED; ECB Data Portal; Bank of England; Ministry of Finance Japan; Sveriges Riksbank; Deutsche Bundesbank"
+}
