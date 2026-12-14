@@ -54,6 +54,7 @@ pages/                  one file per app
 shared/                 pricing engines, stress scenarios, the PDF report and the common page sections
 data/<app>/             inputs exported by the notebooks
 tests/                  engine and page tests
+scripts/                maintenance scripts
 docs/                   screenshots
 ```
 
@@ -62,7 +63,7 @@ docs/                   screenshots
 - **Multi-Currency Bond Portfolio:** `data/bond_portfolio/` is written by the notebook *A Twelve-Bond Multi-Currency Portfolio* of the notebook portfolio: `portfolio_state.json` (valuation date, zero curves on a common tenor grid, exchange rates, mortgage rate and its beta to the 10-year Treasury, bond terms and calibrated spreads), `history_changes.csv.gz` (the last 750 business days of zero-rate and FX changes) and `reference_valuation.csv` (the notebook's prices, used by the tests).
 - **FX Forward Calculator:** `data/fx_forwards/` is written by the notebooks *Pricing USD/COP Forwards Like a Trading Desk* (`usdcop_state.json`, `usdcop_reference_ladder.csv`) and *Pricing EUR/COP Forwards through the Dollar* (`eurcop_state.json`, `eurcop_reference_ladder.csv`); the tests reproduce both notebooks' forward ladders and value dates exactly.
 
-To refresh an app, rerun its notebook and copy its `outputs/app_data/` files into the app's `data/` folder.
+To refresh an app, rerun its notebook and copy the exported files with `python scripts/refresh_app_data.py <app> <notebook>/outputs/app_data`, then run the tests.
 
 ## Limitations
 
