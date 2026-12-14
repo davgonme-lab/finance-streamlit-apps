@@ -4,6 +4,8 @@
 
 Interactive Streamlit tools for risk and treasury work, built on the models of the companion notebook portfolio. One multipage app; each page is a self-contained tool that reproduces the numbers of a research notebook and lets you change every input.
 
+**Try it live:** [finance-risk-apps-davgonme.streamlit.app](https://finance-risk-apps-davgonme.streamlit.app/) (free hosting; if the app has been idle it takes about a minute to wake up).
+
 ## Apps
 
 | App | What it does | Data |
@@ -52,7 +54,7 @@ The tests run on every push. They check that each app's engine reproduces the re
 Home.py                 landing page (lists the apps present in pages/)
 pages/                  one file per app
 shared/                 pricing engines, stress scenarios, the PDF report and the common page sections
-data/<app>/             inputs exported by the notebooks
+data/<app>/             inputs exported by the notebooks, or saved snapshots
 tests/                  engine and page tests
 scripts/                maintenance scripts
 docs/                   screenshots
