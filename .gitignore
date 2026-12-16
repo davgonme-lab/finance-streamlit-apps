@@ -6,3 +6,5 @@ __pycache__/
 _to_delete/
 .venv/
 *.xlsx
+train/*/.cache/
+scripts/.cache/
