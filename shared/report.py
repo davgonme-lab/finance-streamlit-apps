@@ -61,13 +61,14 @@ def _table(rows: list[list[str]], widths: list[float], header: bool = True) -> T
 
 
 def pdf_report(title: str, subtitle: str, metrics: list[tuple[str, str]], takeaways: list[str],
-               figures: list[tuple[object, str]], tables: list[tuple[str, list[list[str]]]], sources: str) -> bytes:
+               figures: list[tuple[object, str]], tables: list[tuple], sources: str) -> bytes:
     """Build the one-page report and return the PDF bytes.
 
     metrics: up to four (label, value) pairs shown as a band under the title.
     takeaways: short sentences generated from the results (no advice).
     figures: (matplotlib figure, caption) pairs; captions are numbered Fig 1, Fig 2, ...
-    tables: (title, rows) pairs; the first row of each table is its header and the first column gets extra width.
+    tables: (title, rows) or (title, rows, relative column widths); the first row is the header. Without widths the
+            first column gets extra room.
     """
     buf = BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.6 * cm, rightMargin=1.6 * cm, topMargin=1.3 * cm, bottomMargin=1.2 * cm,
@@ -95,9 +96,10 @@ def pdf_report(title: str, subtitle: str, metrics: list[tuple[str, str]], takeaw
         grid.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
         story.append(grid)
 
-    for name, rows in tables:
+    for table in tables:
+        name, rows = table[0], table[1]
         n = len(rows[0])
-        rel = [2.2] + [1.0] * (n - 1)  # the first column holds names, so it gets more room
+        rel = table[2] if len(table) > 2 else [2.2] + [1.0] * (n - 1)  # by default the first column holds names and gets more room
         story.append(Paragraph(name, H2))
         story.append(_table([[str(c) for c in r] for r in rows], [width * r_ / sum(rel) for r_ in rel]))
 
