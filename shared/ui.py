@@ -1,25 +1,23 @@
-"""Pieces shared by every page: the list of apps shown on the home page and the "About this app" section."""
+"""Pieces shared by every page: the app list for the home page, the "What the numbers say" box, figure captions and the
+"About this app" section."""
 from __future__ import annotations
 
+import ast
 from pathlib import Path
 
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# One entry per page. The home page only lists pages whose file exists, so the repository can grow one app at a time.
-APPS = [
-    {"page": "pages/1_Multi-Currency_Bond_Portfolio.py", "title": "Multi-Currency Bond Portfolio",
-     "summary": "Twelve bonds in five currencies valued off official curves; shock each curve and exchange rate and see P&L, "
-                "key-rate DV01 and historical VaR update."},
-    {"page": "pages/2_FX_Forward_Calculator.py", "title": "FX Forward Calculator",
-     "summary": "USD/COP and EUR/COP forwards with value dates on three holiday calendars, forward points, implied devaluation "
-                "in three conventions, a two-way quote, NDF settlement and mark-to-market."},
-]
-
-
 def available_apps() -> list[dict]:
-    return [a for a in APPS if (ROOT / a["page"]).exists()]
+    """Every page in pages/, in file order. Each page opens with a docstring "Title: what it does", so adding an
+    app never means editing this file or the home page."""
+    apps = []
+    for f in sorted((ROOT / "pages").glob("*.py"), key=lambda p: int(p.name.split("_", 1)[0])):
+        doc = " ".join((ast.get_docstring(ast.parse(f.read_text(encoding="utf-8"))) or f.stem).split())
+        title, _, summary = doc.partition(": ")
+        apps.append({"page": f"pages/{f.name}", "title": title, "summary": summary[:1].upper() + summary[1:]})
+    return apps
 
 
 def about(method: list[str], sources: list[tuple[str, str]], data_note: str, limitations: list[str]) -> None:

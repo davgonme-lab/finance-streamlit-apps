@@ -1,7 +1,12 @@
+lightgbm==4.7.0
 matplotlib==3.10.8
 numpy==2.5.4
+onnxruntime==1.29.0
 pandas==3.0.6
 plotly==7.1.0
+pyarrow==26.0.1
 python-dateutil==2.9.0.post0
 reportlab==5.0.1
+scipy==1.18.1
 streamlit==1.66.0
+yfinance==1.7.0

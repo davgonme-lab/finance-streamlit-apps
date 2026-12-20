@@ -1,0 +1,197 @@
+{
+  "tickers": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "AAPL",
+    "NVDA",
+    "TSLA",
+    "GC=F",
+    "CL=F",
+    "EURUSD=X",
+    "BTC-USD"
+  ],
+  "ticker_codes": {
+    "AAPL": 0,
+    "BTC-USD": 1,
+    "CL=F": 2,
+    "EURUSD=X": 3,
+    "GC=F": 4,
+    "IWM": 5,
+    "NVDA": 6,
+    "QQQ": 7,
+    "SPY": 8,
+    "TSLA": 9
+  },
+  "features": [
+    "ret_lag1",
+    "ret_lag2",
+    "ret_lag3",
+    "ret_lag4",
+    "ret_lag5",
+    "ret_lag6",
+    "ret_6",
+    "ret_24",
+    "log_rv6",
+    "log_rv24",
+    "log_rv120",
+    "range_pct",
+    "rsi_14",
+    "dist_ma24",
+    "volume_z",
+    "hour",
+    "dow",
+    "gap",
+    "tid"
+  ],
+  "horizon": 6,
+  "seq_len": 48,
+  "bars_per_day": 7,
+  "trained": "2026-12-02",
+  "data_from": "2024-01-05",
+  "data_to": "2026-12-02",
+  "test_from": "2026-03-05",
+  "n_rows": 91806,
+  "lstm_epochs": 3,
+  "volatility": [
+    {
+      "model": "HAR (linear)",
+      "r2_log_vol": 0.683260505086559,
+      "qlike": 1.002070490173892,
+      "n": 27545
+    },
+    {
+      "model": "LightGBM",
+      "r2_log_vol": 0.7421692176265406,
+      "qlike": 0.8188658107606055,
+      "n": 27545
+    },
+    {
+      "model": "LSTM",
+      "r2_log_vol": 0.7165378621515275,
+      "qlike": 0.9717997235444511,
+      "n": 27075
+    },
+    {
+      "model": "Persistence (last 6 bars)",
+      "r2_log_vol": 0.487376002412223,
+      "qlike": 1.9738539853833976,
+      "n": 27545
+    }
+  ],
+  "direction": [
+    {
+      "model": "LightGBM",
+      "auc": 0.5197422460971631,
+      "brier": 0.2509914760673612
+    },
+    {
+      "model": "Base rate",
+      "auc": 0.5,
+      "brier": 0.25076673370063657
+    }
+  ],
+  "range_coverage": 0.763550553639499,
+  "by_instrument": [
+    {
+      "ticker": "AAPL",
+      "r2_lgbm": 0.03266248312559161,
+      "r2_har": -0.08682899226671759,
+      "r2_lstm": 0.09680342926692687,
+      "auc": 0.557705439926134,
+      "range_coverage": 0.7630368098159509
+    },
+    {
+      "ticker": "BTC-USD",
+      "r2_lgbm": 0.4225394179356594,
+      "r2_har": 0.20525053867378162,
+      "r2_lstm": 0.2634714715941118,
+      "auc": 0.5000211488427353,
+      "range_coverage": 0.7962906192519926
+    },
+    {
+      "ticker": "CL=F",
+      "r2_lgbm": 0.239412872892507,
+      "r2_har": 0.16623210827970258,
+      "r2_lstm": 0.17413888724688864,
+      "auc": 0.5103645351035088,
+      "range_coverage": 0.7013500931098696
+    },
+    {
+      "ticker": "EURUSD=X",
+      "r2_lgbm": 0.3039266611250576,
+      "r2_har": 0.07307601993411272,
+      "r2_lstm": 0.2829274313329261,
+      "auc": 0.5293700396825397,
+      "range_coverage": 0.7756521739130435
+    },
+    {
+      "ticker": "GC=F",
+      "r2_lgbm": 0.17884335058245937,
+      "r2_har": 0.07119701532173861,
+      "r2_lstm": 0.12116982586827407,
+      "auc": 0.5022535546857676,
+      "range_coverage": 0.7840037200651011
+    },
+    {
+      "ticker": "IWM",
+      "r2_lgbm": 0.21256088992913746,
+      "r2_har": 0.06682097752195448,
+      "r2_lstm": 0.1592409697235806,
+      "auc": 0.5542519365582571,
+      "range_coverage": 0.7691717791411042
+    },
+    {
+      "ticker": "NVDA",
+      "r2_lgbm": 0.2030813501375226,
+      "r2_har": 0.07168863626651834,
+      "r2_lstm": 0.20283978069547437,
+      "auc": 0.5263972084086799,
+      "range_coverage": 0.7346625766871165
+    },
+    {
+      "ticker": "QQQ",
+      "r2_lgbm": 0.26308343994696604,
+      "r2_har": 0.08222788678083592,
+      "r2_lstm": 0.2386979671082533,
+      "auc": 0.5271412560277275,
+      "range_coverage": 0.7254601226993865
+    },
+    {
+      "ticker": "SPY",
+      "r2_lgbm": 0.25088717542069794,
+      "r2_har": 0.10366115727104708,
+      "r2_lstm": 0.2091452237040602,
+      "auc": 0.51611131151522,
+      "range_coverage": 0.7530674846625767
+    },
+    {
+      "ticker": "TSLA",
+      "r2_lgbm": 0.0973272894873719,
+      "r2_har": -0.10591869877392646,
+      "r2_lstm": -0.1324983319015809,
+      "auc": 0.5113820449065702,
+      "range_coverage": 0.7668711656441718
+    }
+  ],
+  "implied_vs_model": [
+    {
+      "instrument": "SPY",
+      "implied_vol_index": "^VIX",
+      "n": 1304,
+      "coverage_model": 0.7530674846625767,
+      "coverage_implied": 0.9072085889570553,
+      "width_model_pct": 1.6851700941140635,
+      "width_implied_pct": 2.607085793544239
+    },
+    {
+      "instrument": "QQQ",
+      "implied_vol_index": "^VXN",
+      "n": 1304,
+      "coverage_model": 0.7254601226993865,
+      "coverage_implied": 0.8611963190184049,
+      "width_model_pct": 2.512743597447992,
+      "width_implied_pct": 3.702839123967346
+    }
+  ]
+}

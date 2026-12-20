@@ -11,5 +11,7 @@ def test_home_runs():
     assert not at.exception
 
 
-def test_registry_points_to_real_files():
-    assert all(Path(ROOT / a["page"]).exists() for a in available_apps())
+def test_every_page_is_listed_with_a_title_and_summary():
+    apps = available_apps()
+    assert len(apps) == len(list((ROOT / "pages").glob("*.py")))
+    assert all(Path(ROOT / a["page"]).exists() and a["title"] and len(a["summary"]) > 40 for a in apps)

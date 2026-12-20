@@ -2,6 +2,12 @@
 
 All notable changes to this repository. Versions follow the apps as they are added.
 
+## [0.3.0]
+### Added
+- Live Market Monitor: next-six-hour volatility of ten instruments from LightGBM, an LSTM served through ONNX and the HAR benchmark; an 80% price range compared with the VIX- and VXN-implied range; a direction probability with its out-of-sample AUC; a market-regime tab (VIX z-score, Treasury curve, 10Y–3M spread, stock–bond correlation, drawdowns) and the calendar of U.S. data releases; a one-page PDF snapshot.
+- `train/market_monitor/train.py` to retrain the models; the LSTM is trained in PyTorch, exported to ONNX and checked against the original with a parity test.
+- Offline snapshot of hourly and daily data, used automatically when Yahoo Finance does not answer.
+
 ## [0.2.0]
 ### Added
 - FX Forward Calculator: USD/COP and EUR/COP forwards, value dates on the Colombian, U.S. and TARGET2 calendars, implied devaluation in three conventions, two-way quote, NDF settlement, mark-to-market and a one-page PDF quote.
