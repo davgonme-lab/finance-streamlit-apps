@@ -41,9 +41,10 @@ jobs:
             v=$(git show "$sha:CHANGELOG.md" | grep -m1 -oP '^## \[\K[0-9.]+')
           fi
           tag="v$v"
+          src="$sha"; git cat-file -e "$sha:CHANGELOG.md" 2>/dev/null || src=HEAD  # early merges predate the changelog
           app=$(git log -1 --format=%b "$sha" | sed -n '1p')
-          [ -n "$app" ] || app=$(git show "$sha:CHANGELOG.md" | awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f && /^- / {sub(/^- /, ""); sub(/:.*/, ""); print; exit}')
-          git show "$sha:CHANGELOG.md" | awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' > notes.md
+          [ -n "$app" ] || app=$(git show "$src:CHANGELOG.md" | awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f && /^- / {sub(/^- /, ""); sub(/:.*/, ""); print; exit}')
+          git show "$src:CHANGELOG.md" | awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' > notes.md
           if ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
             git config user.name "$(git log -1 --format=%an "$sha")"
             git config user.email "$(git log -1 --format=%ae "$sha")"
