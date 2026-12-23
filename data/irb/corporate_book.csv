@@ -1,0 +1,61 @@
+name,sector,asset_class,pd,lgd,ead,maturity,sales_eur_m
+AAPL,Technology,Corporate,0.0005,0.4,53.0,3.0,50.0
+MSFT,Technology,Corporate,0.0005,0.4,98.0,3.0,50.0
+ORCL,Technology,Corporate,0.0015426539,0.4,27.0,3.0,50.0
+IBM,Technology,Corporate,0.0005,0.4,196.0,3.0,50.0
+INTC,Technology,Corporate,0.0026743691,0.4,125.0,3.0,50.0
+HPQ,Technology,Corporate,0.0028918105,0.4,71.0,3.0,50.0
+JNJ,Health care,Corporate,0.0005,0.4,70.0,3.0,50.0
+PFE,Health care,Corporate,0.0005,0.4,102.0,3.0,50.0
+MRK,Health care,Corporate,0.0005,0.4,72.0,3.0,50.0
+BAX,Health care,Corporate,0.0005,0.4,74.0,3.0,50.0
+VTRS,Health care,Corporate,0.0005,0.4,131.0,3.0,50.0
+HCA,Health care,Corporate,0.0005,0.4,116.0,3.0,50.0
+PG,Consumer staples,Corporate,0.0005,0.4,82.0,3.0,50.0
+KO,Consumer staples,Corporate,0.0005,0.4,81.0,3.0,50.0
+PEP,Consumer staples,Corporate,0.0005,0.4,94.0,3.0,50.0
+KHC,Consumer staples,Corporate,0.0005,0.4,59.0,3.0,50.0
+CAG,Consumer staples,Corporate,0.0005,0.4,67.0,3.0,50.0
+GIS,Consumer staples,Corporate,0.0005,0.4,118.0,3.0,50.0
+WMT,Retail,Corporate,0.0005,0.4,79.0,3.0,50.0
+TGT,Retail,Corporate,0.0005,0.4,37.0,3.0,50.0
+HD,Retail,Corporate,0.0005,0.4,64.0,3.0,50.0
+LOW,Retail,Corporate,0.0005,0.4,126.0,3.0,50.0
+KSS,Retail,Corporate,0.062438096,0.4,74.0,3.0,50.0
+M,Retail,Corporate,0.0006153416,0.4,78.0,3.0,50.0
+F,Autos & industrials,Corporate,0.0015175499,0.4,125.0,3.0,50.0
+GM,Autos & industrials,Corporate,0.0005,0.4,254.0,3.0,50.0
+GT,Autos & industrials,Corporate,0.014604939,0.4,55.0,3.0,50.0
+CAT,Autos & industrials,Corporate,0.0005,0.4,191.0,3.0,50.0
+EMR,Autos & industrials,Corporate,0.0005,0.4,41.0,3.0,50.0
+BA,Autos & industrials,Corporate,0.0005,0.4,94.0,3.0,50.0
+AAL,Travel & leisure,Corporate,0.013940307,0.4,42.0,3.0,50.0
+UAL,Travel & leisure,Corporate,0.0051792528,0.4,191.0,3.0,50.0
+DAL,Travel & leisure,Corporate,0.0005,0.4,140.0,3.0,50.0
+CCL,Travel & leisure,Corporate,0.0015619812,0.4,168.0,3.0,50.0
+RCL,Travel & leisure,Corporate,0.0005,0.4,50.0,3.0,50.0
+NCLH,Travel & leisure,Corporate,0.0170675593,0.4,128.0,3.0,50.0
+XOM,Energy,Corporate,0.0005,0.4,62.0,3.0,50.0
+CVX,Energy,Corporate,0.0005,0.4,65.0,3.0,50.0
+OXY,Energy,Corporate,0.0005,0.4,115.0,3.0,50.0
+DVN,Energy,Corporate,0.0005,0.4,144.0,3.0,50.0
+APA,Energy,Corporate,0.0005,0.4,96.0,3.0,50.0
+HAL,Energy,Corporate,0.0005,0.4,58.0,3.0,50.0
+T,Telecom & media,Corporate,0.0005,0.4,52.0,3.0,50.0
+VZ,Telecom & media,Corporate,0.0005,0.4,202.0,3.0,50.0
+CMCSA,Telecom & media,Corporate,0.0005,0.4,121.0,3.0,50.0
+CHTR,Telecom & media,Corporate,0.0293964694,0.4,131.0,3.0,50.0
+DIS,Telecom & media,Corporate,0.0005,0.4,315.0,3.0,50.0
+NFLX,Telecom & media,Corporate,0.0005,0.4,52.0,3.0,50.0
+NEE,Utilities,Corporate,0.0005,0.4,395.0,3.0,50.0
+DUK,Utilities,Corporate,0.0005,0.4,563.0,3.0,50.0
+SO,Utilities,Corporate,0.0005,0.4,224.0,3.0,50.0
+PCG,Utilities,Corporate,0.0005,0.4,140.0,3.0,50.0
+AES,Utilities,Corporate,0.0005,0.4,57.0,3.0,50.0
+EIX,Utilities,Corporate,0.000878109,0.4,154.0,3.0,50.0
+DOW,Materials,Corporate,0.0013298461,0.4,65.0,3.0,50.0
+LYB,Materials,Corporate,0.0005,0.4,84.0,3.0,50.0
+CLF,Materials,Corporate,0.0457749851,0.4,71.0,3.0,50.0
+FCX,Materials,Corporate,0.0005,0.4,101.0,3.0,50.0
+NEM,Materials,Corporate,0.0005,0.4,184.0,3.0,50.0
+IP,Materials,Corporate,0.0005719801,0.4,61.0,3.0,50.0

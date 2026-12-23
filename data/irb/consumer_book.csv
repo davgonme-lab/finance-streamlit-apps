@@ -1,0 +1,13 @@
+name,asset_class,pd,lgd,ead,maturity,sales_eur_m,loans
+Grade 1,Other retail,0.00619195,0.65,664.2989,1.0,50.0,946
+Grade 2,Other retail,0.00954907,0.65,1830.6423,1.0,50.0,2682
+Grade 3,Other retail,0.01493521,0.65,4291.5882,1.0,50.0,6579
+Grade 4,Other retail,0.02408722,0.65,7208.1203,1.0,50.0,11192
+Grade 5,Other retail,0.03192657,0.65,9122.7245,1.0,50.0,14403
+Grade 6,Other retail,0.04852914,0.65,9105.0298,1.0,50.0,14962
+Grade 7,Other retail,0.07349081,0.65,8173.0386,1.0,50.0,13831
+Grade 8,Other retail,0.11086984,0.65,6200.1808,1.0,50.0,10865
+Grade 9,Other retail,0.15957834,0.65,4310.0138,1.0,50.0,8019
+Grade 10,Other retail,0.21958792,0.65,2677.0057,1.0,50.0,5208
+Grade 11,Other retail,0.30793991,0.65,1345.7137,1.0,50.0,2686
+Grade 12,Other retail,0.45975232,0.65,439.8575,1.0,50.0,881
