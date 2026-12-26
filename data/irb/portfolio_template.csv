@@ -1,0 +1,6 @@
+name,asset_class,pd,lgd,ead,maturity,sales_eur_m
+Example corporate loan,Corporate,0.01,0.45,1.0,2.5,
+Example SME loan (sales EUR 12m),SME corporate,0.025,0.4,0.5,3.0,12
+Example mortgage pool,Residential mortgage,0.008,0.2,25.0,,
+Example credit cards,Qualifying revolving retail,0.03,0.8,8.0,,
+Example personal loans,Other retail,0.045,0.55,6.0,,
