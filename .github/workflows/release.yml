@@ -1,6 +1,7 @@
 # Tags and publishes a release when a pull request is merged into main.
 # The version is the newest one in CHANGELOG.md and the notes are its section. The tag is dated like the merge commit.
 # Run it by hand (Actions → release → Run workflow) to tag an earlier version at a given commit.
+# A merge only releases the version right after the newest tag; anything else fails the run and publishes nothing.
 name: release
 
 on:
@@ -41,6 +42,18 @@ jobs:
             v=$(git show "$sha:CHANGELOG.md" | grep -m1 -oP '^## \[\K[0-9.]+')
           fi
           tag="v$v"
+          if [ -z "${IN_VERSION:-}" ] && ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            # A merge may only release the version right after the newest tag (0.4.0 -> 0.5.0 or 1.0.0).
+            # This stops a changelog that already lists later apps from publishing a version that is not due.
+            last=$(git tag -l 'v[0-9]*' --sort=-v:refname | head -1); last="${last#v}"
+            if [ -n "$last" ]; then
+              IFS=. read -r M m _ <<<"$last"
+              if [ "$v" != "$M.$((m+1)).0" ] && [ "$v" != "$((M+1)).0.0" ]; then
+                echo "::error::CHANGELOG.md starts at $v but the newest tag is v$last: only $M.$((m+1)).0 or $((M+1)).0.0 can follow. Nothing was tagged or released; fix CHANGELOG.md, then run this workflow by hand with the right version and commit."
+                exit 1
+              fi
+            fi
+          fi
           src="$sha"; git cat-file -e "$sha:CHANGELOG.md" 2>/dev/null || src=HEAD  # early merges predate the changelog
           app=$(git log -1 --format=%b "$sha" | sed -n '1p')
           [ -n "$app" ] || app=$(git show "$src:CHANGELOG.md" | awk -v v="$v" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f && /^- / {sub(/^- /, ""); sub(/:.*/, ""); print; exit}')
