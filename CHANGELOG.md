@@ -2,6 +2,10 @@
 
 All notable changes to this repository. Versions follow the apps as they are added.
 
+## [0.5.0]
+### Added
+- VaR & ES Backtesting Lab: one-day VaR and 97.5% Expected Shortfall of an eight-ETF portfolio from historical simulation, EWMA (normal and Student-t) and filtered historical simulation, backtested daily since 2009 with the Kupiec, Christoffersen and conditional-coverage tests, the Basel traffic light, the Acerbi–Székely Z2 test and a stressed VaR; editable weights, confidence and window; one-page PDF report.
+
 ## [0.4.0]
 ### Added
 - IRB Capital Calculator: the Basel IRB chain step by step for one exposure, risk-weight curves for five asset classes, sensitivities, and portfolio capital for two example books or an uploaded CSV with PD and LGD shocks, PD floors, the standardised approach and the 72.5% output floor; one-page PDF report.
