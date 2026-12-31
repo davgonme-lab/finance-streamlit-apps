@@ -14,6 +14,7 @@ Interactive Streamlit tools for risk and treasury work, built on the models of t
 | **FX Forward Calculator** | USD/COP and EUR/COP forwards priced like a trading desk: spot and delivery dates on the Colombian, U.S. and TARGET2 calendars (built from their rules), covered interest parity with the IBR, Treasury bills/SOFR and the euro curve, forward points, the implied devaluation as a nominal, effective-annual and continuous rate, a two-way quote using the median basis and bid–ask of Colombian residents' forwards, the cash settlement of an NDF and the mark-to-market of an existing forward. Every market input can be overridden or shifted, and the quote downloads as a one-page PDF. | datos.gov.co (TRM), Banco de la República (IBR, resident forwards), FRED, New York Fed, ECB |
 | **Live Market Monitor** | Hourly bars for ten instruments (index ETFs, mega-cap stocks, gold, crude, EUR/USD, Bitcoin). Forecasts next-six-hour volatility with LightGBM, an LSTM (served through ONNX) and the HAR benchmark, an 80% price range from quantile regressions checked against the VIX- and VXN-implied range, and a direction probability shown with its honest AUC of 0.52. A market-regime tab tracks the VIX against its history, the Treasury curve, the stock–bond correlation, drawdowns and the next U.S. data releases. Falls back to a saved snapshot when Yahoo Finance does not answer. | Yahoo Finance (prices, VIX, VXN, Cboe Treasury yield indices); BLS, BEA and Federal Reserve release schedules |
 | **IRB Capital Calculator** | The Basel IRB formula from PD to risk-weighted assets. One exposure: the chain step by step (correlation, stressed PD, maturity adjustment, capital, risk weight), the risk-weight curves of five asset classes and what moves the RWA. Portfolio: 60 U.S. corporates with Merton PDs, a 12-grade consumer book or your own CSV, with PD and LGD shocks, PD floors, the standardised approach and the 72.5% output floor, and a one-page PDF report. | Basel Framework CRE31 and CRE32; example books from the companion notebooks (equity prices and Merton PDs; a gradient-boosting PD model on public loan data) |
+| **VaR & ES Backtesting Lab** | A USD 100 million portfolio of eight ETFs (U.S. and international equity, Treasuries, credit, gold). One-day 99% VaR and 97.5% Expected Shortfall from historical simulation, EWMA with normal and Student-t tails, and filtered historical simulation, forecast every day since 2009 and checked against the P&L that followed: Kupiec, Christoffersen and conditional-coverage tests, the Basel traffic light over time, the Acerbi–Székely Z2 test for ES and a stressed VaR. Weights, confidence level and window can be changed; one-page PDF report. | Yahoo Finance (daily total-return closes), with a saved copy for when it does not answer |
 
 ![Multi-Currency Bond Portfolio](docs/bond_portfolio.png)
 
@@ -30,6 +31,10 @@ Sample output: [Live Market Monitor one-page PDF](docs/market_monitor_report.pdf
 ![IRB Capital Calculator](docs/irb.png)
 
 Sample output: [IRB Capital Calculator one-page PDF](docs/irb_report.pdf)
+
+![VaR & ES Backtesting Lab](docs/var_es.png)
+
+Sample output: [VaR & ES Backtesting Lab one-page PDF](docs/var_es_report.pdf)
 
 ## What every app has
 
@@ -80,6 +85,7 @@ docs/                   screenshots
 - **FX Forward Calculator:** `data/fx_forwards/` is written by the notebooks *Pricing USD/COP Forwards Like a Trading Desk* (`usdcop_state.json`, `usdcop_reference_ladder.csv`) and *Pricing EUR/COP Forwards through the Dollar* (`eurcop_state.json`, `eurcop_reference_ladder.csv`); the tests reproduce both notebooks' forward ladders and value dates exactly.
 - **Live Market Monitor:** `models/market_monitor/` and `data/market_monitor/demo_*.parquet` are written by `train/market_monitor/train.py` (see its README): two years of hourly bars split by time, scored on the last 30% of hours (volatility R² LightGBM 0.74, LSTM 0.72, HAR 0.68), refitted on everything and saved as LightGBM text files, HAR coefficients and an ONNX LSTM with a parity test. `release_calendar.json` is copied from the agencies' published schedules.
 - **IRB Capital Calculator:** `data/irb/` holds the two example books and the reference results of the notebooks *From PD to Risk-Weighted Assets, Step by Step* and *Portfolio Credit Risk – Vasicek, IRB Capital and CreditMetrics*. The tests reproduce the worked example (USD 923,168 of RWA on a USD 1 million loan), the risk-weight table for five asset classes and the 60-corporate book's capital to the cent.
+- **VaR & ES Backtesting Lab:** `data/var_es/` holds a snapshot of the eight ETFs' adjusted closes and the reference results of the notebook *VaR & Expected Shortfall Engine with Full Backtesting*. On those prices the tests reproduce the notebook's daily 99% VaR for three methods (within 1e-6), the exception counts, the Z2 statistics and the stressed VaR.
 
 To refresh an app, rerun its notebook and copy the exported files with `python scripts/refresh_app_data.py <app> <notebook>/outputs/app_data`, then run the tests.
 
@@ -92,6 +98,8 @@ To refresh an app, rerun its notebook and copy the exported files with `python s
 - Live Market Monitor: The direction model is close to a coin toss and is shown to make that point. The implied-volatility range covers more than 80% because it includes overnight risk and a premium.
 - IRB Capital Calculator: Standardised risk weights are one per asset class (unrated corporates, regulatory retail, one mortgage weight) and should be set to match the book.
 - IRB Capital Calculator: LGD floors, double default, specialised lending and purchased receivables are not modelled.
+- VaR & ES Backtesting Lab: Filtered historical simulation uses an EWMA volatility filter rather than the notebook's GARCH(1,1), so it reacts less to volatility clustering and fails Christoffersen's test where the GARCH version passes.
+- VaR & ES Backtesting Lab: The portfolio is rebalanced daily to fixed weights, with no transaction costs; the traffic-light zones are defined for 99% VaR and only indicative at other levels.
 - Not investment advice.
 
 ## License
